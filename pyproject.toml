@@ -1,0 +1,48 @@
+[project]
+name = "system_preference_links"
+version = "1.0.0"
+authors = [
+    { name = "rapjul", email = "46605047+rapjul@users.noreply.github.com" },
+]
+requires-python = ">=3.12"
+classifiers = [
+    "Operating System :: MacOS :: MacOS X",
+    "Programming Language :: Python :: 3",
+]
+dependencies = []
+keywords = ["macos", "system preferences", "links", "shortcuts", "automation"]
+description = "A tool to generate links to macOS System Preferences panes for easy access and automation."
+readme = "README.md"
+license = "MIT"
+license-files = ["LICENSE"]
+scripts = { "system-preference-links" = "system_preference_links.main:main" }
+
+[build-system]
+requires = ["uv_build>=0.10.0,<0.11.0"]
+build-backend = "uv_build"
+
+[dependency-groups]
+dev = [
+    "pytest>=9.0.2", # For testing and test coverage
+    "ruff>=0.15.0",  # For linting and code quality checks
+]
+
+[tool.ruff]
+line-length = 120
+target-version = "py312"
+
+[tool.ruff.lint]
+select = [
+    "E",  # pycodestyle rules (handled by line-length)
+    "F",  # Pyflakes rules (handled by ruff's unused-imports plugin)
+    "I",  # Import-related rules (handled by ruff's unused-imports plugin)
+    "N",  # Naming conventions (handled by ruff's naming plugin)
+    "UP", # Unused imports (handled by ruff's unused-imports plugin)
+    "B",  # Bugbear plugin
+]
+ignore = [
+    "E501", # Line too long (handled by line-length)
+    "F401", # Unused imports (handled by ruff's unused-imports plugin)
+    "F403", # 'from module import *' used (handled by ruff's unused-imports plugin)
+    "F405", # Name may be undefined, or defined from star imports (handled by ruff's unused-imports plugin)
+]
